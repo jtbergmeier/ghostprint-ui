@@ -4,8 +4,8 @@ Ghostprint is a client-side Minecraft mod (Fabric, 26.3). It shows a see-through
 build it for real, block by block. It aims to be a much friendlier version of
 [Litematica](https://github.com/sakura-ryoko/litematica), which is powerful but has dozens of hotkeys and many menus.
 
-This repository holds screenshots of the interface **after its first redesign**, all taken in the real game, and what a designer
-needs to know to improve it further. It has no source code. The old design is in this repository's history.
+This repository holds screenshots of the interface **after its first redesign and a round of polish**, all taken in the real game, and what a designer
+needs to know to improve it further. It has no source code. Earlier versions are in this repository's history.
 
 ## Useful feedback
 1. What is still confusing to someone who has never used a schematic mod
@@ -39,13 +39,14 @@ While positioning a build:
 
 ### Library
 The build in progress sits on top with its controls. Saved builds are cards underneath, and *Place it* appears on the one you point at or pick.
-Stopping a build that is more than 10% done asks first.
+Stopping a build that is more than 10% done asks first. Notices appear below the window, which shortens to make room, so they never cover a card.
+In a small window *Save a build* becomes *+ Save* and *Open folder* becomes an icon.
 
 ![Empty library](screenshots/01-library-empty.png)
 ![Library with a build picked](screenshots/02-library.png)
 ![Library while building](screenshots/03-library-while-building.png)
-![No search matches, with a tooltip open](screenshots/04-library-no-match.png)
-![Notice after adding files, with a tooltip open](screenshots/05-library-import-notice.png)
+![No search matches](screenshots/04-library-no-match.png)
+![Notice after adding files](screenshots/05-library-import-notice.png)
 ![Confirming Stop build](screenshots/06-stop-confirm.png)
 ![Settings](screenshots/07-settings.png)
 
@@ -57,7 +58,8 @@ The bottom edge glows so you can tell whether the build sits on the ground, and 
 ![The panel with buttons](screenshots/10-position-panel.png)
 
 ### Building
-The tracker lists what is still needed as "carried / needed". White with a green dot means you have enough; amber means you don't.
+The tracker lists what you still have to find as "carried / needed". Once you carry enough of a block it leaves the list and joins the "done" count,
+together with blocks that are all placed. In creative mode every block is listed, since there is nothing to find.
 A label appears under the crosshair only when there is something to say.
 
 ![Tracker](screenshots/11-building.png)
@@ -73,7 +75,9 @@ A label appears under the crosshair only when there is something to say.
 
 ### Window sizes and backgrounds
 ![Library in a small window](screenshots/19-small-window-library.png)
-![Positioning in a small window](screenshots/20-small-window-positioning.png)
+![Tooltip in a small window](screenshots/24-small-window-tooltip.png)
+![Notice in a small window](screenshots/25-small-window-notice.png)
+![Positioning in a small window, with an earlier notice still showing](screenshots/20-small-window-positioning.png)
 ![Library in a large window](screenshots/21-large-window-library.png)
 ![Tracker against snow](screenshots/22-tracker-on-snow.png)
 ![Tracker in the dark](screenshots/23-tracker-in-the-dark.png)
@@ -99,7 +103,7 @@ A label appears under the crosshair only when there is something to say.
 ## Problems we can already see
 - In a small window the library shows little more than one saved build at a time
 - Tooltips use Minecraft's own purple style, which does not match the rest
-- Notices at the bottom of the library can cover a card
+- "Done" mixes blocks you have placed with blocks you only carry, so a build at 0% can say "1 done"
 - Minecraft's own pop-ups (top right) can cover *Save a build* and notices beside the tracker
 - Red, amber and green carry meaning. Words back most of them up, but it may still be hard for colour-blind players
 
